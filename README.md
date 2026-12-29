@@ -96,7 +96,7 @@ You do not need to install Python: `uv`, the tool that manages this project, tak
 **With Git:**
 
 ```bash
-git clone https://github.com/<OWNER>/vame-hands-on.git
+git clone https://github.com/TheSpatialBrain/vame-hands-on.git
 cd vame-hands-on
 ```
 
