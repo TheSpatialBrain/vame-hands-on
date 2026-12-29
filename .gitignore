@@ -1,0 +1,16 @@
+# Downloaded data, VAME projects and results
+/data/
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

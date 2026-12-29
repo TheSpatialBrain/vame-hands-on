@@ -1,0 +1,42 @@
+# Settings shared by all the notebooks. Edit this file, then re-run the notebooks.
+
+[dataset]
+# Recording blocks to analyse, written as session-rat-block.
+# The default is one block per rat, all recorded on the same morning.
+# Notebook 01 lists every available block.
+blocks = [
+    "20211215_AM-RF010-05",
+    "20211215_AM-RF011-00",
+    "20211215_AM-RF012-00",
+    "20211215_AM-RF013-00",
+]
+# How many 1-minute chunks to use from the start of each block (0 = all of them).
+chunks_per_block = 10
+
+[project]
+# Use a new name to start a fresh VAME project without deleting the previous one.
+name = "rat-open-field"
+
+[preprocessing]
+# Points scored below this value are replaced by interpolation.
+pose_confidence = 0.6
+# After alignment the first keypoint is the origin and the second one lies on the y axis.
+centered_keypoint = "neck"
+orientation_keypoint = "tailBase"
+# Keypoints left out of the model.
+excluded_keypoints = ["tailMiddle", "tailTip"]
+
+[model]
+time_window = 15        # frames (0.5 s at 30 frames per second)
+zdims = 30              # size of the latent space
+hidden_size = 64        # units per recurrent layer (VAME's default is 256, about 5 times slower on CPU)
+n_clusters = 15         # number of motifs
+hmm_n_iter = 40         # maximum number of iterations of the hidden Markov model
+
+[training]
+# Short training, sized for a laptop without a GPU.
+# For a real analysis with a GPU, start from VAME's defaults:
+# max_epochs = 500, steps_per_epoch = 0 (no limit) and hidden_size = 256.
+max_epochs = 40
+steps_per_epoch = 100   # batches per epoch (0 = one sample per frame)
+batch_size = 256
