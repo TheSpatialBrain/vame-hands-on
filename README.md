@@ -227,3 +227,7 @@ vame-hands-on/
 ├── uv.lock               exact version of every package
 └── data/                 downloads and results (created by the notebooks, ignored by Git)
 ```
+
+## Licence
+
+The code and notebooks of this repository are shared under the [MIT licence](LICENSE). The data have their own licence, CC BY 4.0 (see [The data](#the-data)), and VAME is distributed separately under the GNU GPL v3.
